@@ -28,7 +28,8 @@ h1{font-size:clamp(46px,10vw,112px)}h2{font-size:clamp(32px,6vw,68px)}
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:3px solid var(--ink)}
 .hm{display:flex;height:76px;border-bottom:2px solid var(--ink)}
-.logo{width:92px;flex:0 0 92px;border-right:2px solid var(--ink);background:#E4DFD2;display:flex;align-items:center;justify-content:center;padding:9px 12px}
+.logo{width:92px;flex:0 0 92px;border-right:2px solid var(--ink);background:#E4DFD2;display:flex;align-items:center;justify-content:center;padding:9px 12px;text-decoration:none}
+.logo:focus-visible{outline:3px solid var(--orange);outline-offset:-6px}
 .logo img{height:100%;width:auto;object-fit:contain}
 .mq{flex:1;overflow:hidden;display:flex;align-items:center;min-width:0}
 .mt{display:flex;width:max-content;animation:sl 28s linear infinite}
@@ -299,6 +300,6 @@ main{width:min(100%,1120px);margin:0 auto;padding:56px clamp(18px,5vw,56px) 110p
     <a class="btn" href="#top"><span class="ms">arrow_upward</span>voltar ao topo</a>
   </div>
 </main>
-<script>(function(){var r=document.documentElement,b=document.getElementById('tg');function cur(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}b.addEventListener('click',function(){var t=cur()==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('gl-theme',t)}catch(e){}});if(document.fonts&&document.fonts.load){document.fonts.load('22px "Material Symbols Rounded"','dark_mode').then(function(f){if(f&&f.length)r.classList.remove('no-icons')}).catch(function(){})}})();</script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('tg'),logo=document.querySelector('.logo');function cur(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}b.addEventListener('click',function(){var t=cur()==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('gl-theme',t)}catch(e){}});if(logo){var link=document.createElement('a');link.className=logo.className;link.href='https://lulucaoft.github.io/portfolio/';link.setAttribute('aria-label','Abrir portfólio de Lucas Lima');logo.replaceWith(link);link.appendChild(logo.firstElementChild)}if(document.fonts&&document.fonts.load){document.fonts.load('22px "Material Symbols Rounded"','dark_mode').then(function(f){if(f&&f.length)r.classList.remove('no-icons')}).catch(function(){})}})();</script>
 </body>
 </html>
